@@ -1,55 +1,52 @@
 # 𝙷𝚒 𝚝𝚑𝚎𝚛𝚎, 𝙸'𝚖 𝚆𝚒𝚕𝚕𝚒𝚊𝚖 𝙲𝚘𝚘𝚔𝚎 👋
 
-**ML Systems & Applied ML Engineer | MLOps • Distributed Systems • Retrieval & Embeddings | Elixir Evangelist**
+**Elixir engineer obsessed with knowledge organisation and search, from the data model up.**
 
-[![My Skills](https://skillicons.dev/icons?i=python,pytorch,elixir,docker,postgres,rust,js)](https://skillicons.dev)
+[![My Skills](https://skillicons.dev/icons?i=elixir,rust,python,pytorch,postgres,docker,terraform,ansible,cloudflare,linux)](https://skillicons.dev)
 
-FIND ME ON CODEBERG
+I build systems that turn data into **searchable, indexed insights**, while securely owning their production. My search engine, [**Pons**](https://pons.williamcooke.net), is **Elixir and OTP** coordinating **Python**, **Rust** and **RocksDB**. It serves **100M+ records** as hybrid semantic search with a **p50 under 100 ms** from an 8 GB server. My non-profit startup, [**Tesserarum**](https://tesserarum.org), models **42,550 painters** on **CIDOC CRM** and **Linked Art** and reconciles every source's competing claims.
 
-I build **production ML systems** end to end: training and fine-tuning models, standing up retrieval and embedding pipelines, and shipping them behind self-hosted, cost-conscious serving infrastructure. As a professional, I have journeyed from WordPress development via financial and enterprise products to the worlds of functional Elixir and ML, giving me a wide skillset and a deep love of infrfastructural work. 
+## **Search & Knowledge Systems**
 
-I am a full lifecycle engineer: data pipelines, experiment tracking, model registries, ONNX export and quantisation, containerised serving, and monitoring, with a focus on security and scalability. I work comfortably across **PyTorch**, the **Hugging Face** stack, and **Elixir/OTP** for massive-concurrency serving and orchestration.
+- [**Pons**](https://pons.williamcooke.net) - Hybrid semantic search over **100M+ academic records**. Fuses dense retrieval (**FAISS**) and sparse **BM25** (**Tantivy**) with **Reciprocal Rank Fusion** in Elixir, and ranks papers by how far their influence reaches beyond their field, using a **Rao-Stirling** diversity measure over **2.8B citation edges**. Topic-sharded FAISS index, served from an 8 GB, **€17-a-month** server. **DVC**-versioned build pipeline, deployed with **GitHub Actions**. Stack: **Elixir · OTP · Bumblebee · Rust · FAISS · RocksDB · ClickHouse**
+- [**Tesserarum**](https://tesserarum.org) - Non-profit art history atlas of **42,550 painters**, built from **Wikidata** and cross-referenced with **ULAN** and **RKD**. Reconciles competing claims from each source and detects date conflicts automatically. Serves **154k requests a month** at **99.96% reachability** from a hardened **€5.90** VPS. Stack: **Julia · Go · SQLite · Terraform · Ansible**
+- [**New Model Army**](https://github.com/WillC33/new-model-army) - **Elixir** semantic model router. Uses local embeddings (**Bumblebee** + MiniLM) to classify prompts and route them to the right model tier, so the routing decision needs no API call
 
-## **Machine Learning & MLOps**
+## **Machine Learning**
 
-- [**pons**](https://pons.williamcooke.net) - Hybrid semantic search engine over **124M academic papers**. Combines dense vector retrieval (**FAISS**) with sparse **BM25** (**Tantivy**) and a citation-diversity ranking metric. Full MLOps lifecycle: **DVC**-versioned data, **MLflow** experiment tracking and model registry, **ONNX** export and quantisation for CPU inference, **ClickHouse** feature storage, and **Docker**-based serving — self-hosted for ~€17.49/month
-- [**midi-gpt**](https://codeberg.org/WillC33/midi-gpt) - Decoder-only **from first principles transformer** for conditioned symbolic music generation. Trained on **230M tokens** of piano MIDI (GiantMIDI + MAESTRO) with a **REMI** tokenisation pipeline and a bespoke multi-dimensional conditioning vocabulary (composer, period, form, key) derived from **music21** musicological analysis. Validated a pretrain → fine-tune strategy against published benchmarks and preparing a **300M-parameter** cloud training run (H200, **RoPE** + sliding-window attention) on a ~5B-token corpus. Stack: **PyTorch · miditok · DVC · music21**
-- [**william-tell**](https://codeberg.org/WillC33/william-tell) - Local **RAG** CLI assistant that indexes Unix **man pages** into **ChromaDB**, retrieves relevant sections via semantic search, and queries a local LLM (**Ollama/phi4**) to emit a single composable shell primitive — designed for onward piping in standard Unix workflows
-- [**New Model Army**](https://codeberg,org/WillC33/new-model-army) - **Elixir** semantic model router. Uses local embeddings (**Bumblebee** + MiniLM) to classify prompts and route them to the appropriate model tier, giving automatic cost optimisation with no API call needed to make the routing decision
+- [**midi-gpt**](https://github.com/WillC33/midi-gpt) - Custom decoder-only **transformer** for conditioned symbolic music generation, built from first principles. Trained on **230M tokens** of piano MIDI (GiantMIDI + MAESTRO) with a **REMI** tokenisation pipeline and a conditioning vocabulary (composer, period, form, key) derived from **music21** analysis. Validated a pretrain → fine-tune strategy against published benchmarks, and preparing a **300M-parameter** training run (H200, **RoPE** + sliding-window attention) on a ~5B-token corpus. Stack: **PyTorch · miditok · DVC · music21**
+- [**william-tell**](https://github.com/WillC33/william-tell) - Local **RAG** CLI that indexes Unix **man pages** into **ChromaDB**, retrieves relevant sections by semantic search, and asks a local LLM (**Ollama/phi4**) for a single shell command, ready to pipe into standard Unix workflows
 
-## **Systems & Network Engineering**
+## **Systems & Infrastructure**
 
-**Distributed Systems & Monitoring:**
-- [**Pangea**](https://github.com/WillC33/pangea) - Fault-tolerant distributed **Elixir** monitoring platform with **distributed GenServers** via **Erlang cookies** and **Phoenix LiveView** real-time dashboards
-- [**Ambrosia**](https://github.com/WillC33/ambrosia) - Production-ready **Elixir** Gemini server with TLS, concurrent handling (benched at around 1k simultenous connexions), and comprehensive security **TDD in ExUnit**
-- [**pwyll**](https://codeberg.org/WillC33/pwyll) - File and dependency security monitor for **Void Linux**. Glues **ClamAV**, **YARA**, and **osv-scanner** into a runit-managed daemon with **inotify** watching and a **Textual** TUI for reviewing scan results
+- [**Pangea**](https://github.com/WillC33/pangea) - Fault-tolerant distributed monitoring platform in **Elixir**. Nodes cluster over **distributed Erlang**, with real-time **Phoenix LiveView** dashboards
+- [**Ambrosia**](https://github.com/WillC33/ambrosia) - Production **Elixir** Gemini server with TLS, benchmarked at around **1,000 simultaneous connections**, with security tests in **ExUnit**
+- [**pwyll**](https://github.com/WillC33/pwyll) - File and dependency security monitor for **Void Linux**. Combines **ClamAV**, **YARA** and **osv-scanner** in a runit-managed daemon with **inotify** watching and a **Textual** TUI for reviewing results
 
-**Web Applications:**
-- [**traceinertia**](https://traceinertia.net) - a **JavaScript** code-as-art project that explores broken interfaces, memory, and digital decay
+## **Web**
+
+- [**traceinertia**](https://traceinertia.net) - A **JavaScript** code-as-art project exploring broken interfaces, memory and digital decay
 
 ## **Professional Experience**
 
-**4+ years** 
- - Beginning with WordPress and web developement
- - Building enterprise ERP add-ons with **C#/.NET and React**, delivering business-critical features in regulated environments and modernising legacy systems.
+**4+ years**
 
-## **Tech I Love**
+- Started in WordPress and web development
+- Built enterprise ERP add-ons in **C#/.NET and React** for financial and enterprise products, where software has to be correct and secure. Working with legacy .NET honed my judgement for reliably modifying, refactoring and extending production code, and showed me the **BEAM** as an alternative
+- Built a subscription SaaS platform in **Elixir** and **Phoenix LiveView** (Clamber Digital), with **Stripe**, **Oban** and **OAuth**
 
-- **ML & MLOps:** PyTorch, Hugging Face, sentence-transformers, ONNX, FAISS, MLflow, DVC, ChromaDB, Optuna
-- **Systems:** Elixir, OTP, F#, OCaml, Rust, Docker, distributed clustering
-- **Data & Enterprise:** Python, ClickHouse, Postgres, C#, .NET, React, TypeScript, Cloud
-- **Tools:** Linux, Git, Neovim, ExUnit
+## **The Tools I Use**
 
-## **What I Strive For**
-
-- **End-to-end ownership** - From data pipeline and training through to versioned, monitored, self-hosted serving
-- **Performance-conscious** - Understanding bottlenecks from network to application to inference layer
-- **Production-ready** - Experiment tracking, reproducible pipelines, security testing, and proper deployment concerns
-- **Continuous learning** - Exploring model architectures, retrieval systems, and functional programming paradigms
+- **Elixir and the BEAM:** Elixir, OTP, Phoenix, LiveView, Ecto, Oban, Bumblebee, Nx, Bandit, ExUnit
+- **Knowledge and search:** FAISS, Tantivy, BM25, RocksDB, ontological data modelling
+- **Infrastructure:** Linux, Docker, Terraform, Ansible, Caddy, systemd, Cloudflare, GitHub Actions
+- **Data:** PostgreSQL, SQLite, ClickHouse, Python
+- **Other languages:** Rust, Go, Julia, F#, OCaml, C#/.NET, TypeScript
+- **Machine learning:** PyTorch, Hugging Face, sentence-transformers, ONNX, MLflow, DVC
 
 ## **Let's Connect**
 
-Always happy to discuss ML systems, scalability and infrastructure, or interesting engineering challenges!
+I am open to discussing projects that align, or connecting with other passionate engineers.
 
 - [Website](https://williamcooke.net)
 - [LinkedIn](https://linkedin.com/in/williamcooke_)
